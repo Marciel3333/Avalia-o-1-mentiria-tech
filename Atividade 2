@@ -1,0 +1,30 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.FileNotFoundException;
+
+public class LeitorUsuarios {
+    public static void main(String[] args) {
+        String arquivoNome = "usuarios.txt";
+
+        System.out.println("--- Lendo dados do arquivo " + arquivoNome + " ---");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(arquivoNome))) {
+            String linha;
+            while ((linha = reader.readLine()) != null) {
+                // Divide a linha pelo delimitador de vírgula
+                String[] dados = linha.split(",");
+
+                if (dados.length == 3) {
+                    System.out.println("Nome: " + dados[0] + ", Idade: " + dados[1] + ", Cidade: " + dados[2]);
+                } else {
+                    System.out.println("Formato de linha inválido: " + linha);
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.err.println("Erro: O arquivo " + arquivoNome + " não foi encontrado. Execute a Atividade 1 primeiro.");
+        } catch (IOException e) {
+            System.err.println("Ocorreu um erro ao ler o arquivo: " + e.getMessage());
+        }
+    }
+}
