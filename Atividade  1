@@ -1,0 +1,33 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.BufferedWriter;
+import java.util.Scanner;
+
+public class CadastroUsuario {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String arquivoNome = "usuarios.txt";
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(arquivoNome, true))) {
+            System.out.println("--- Cadastro de Usuário ---");
+            System.out.print("Nome: ");
+            String nome = scanner.nextLine();
+            System.out.print("Idade: ");
+            String idade = scanner.nextLine();
+            System.out.print("Cidade: ");
+            String cidade = scanner.nextLine();
+
+            // Formata os dados no formato CSV (separados por vírgula)
+            String dadosUsuario = nome + "," + idade + "," + cidade;
+
+            writer.write(dadosUsuario);
+            writer.newLine(); // Adiciona uma nova linha para o próximo registro
+            System.out.println("Dados salvos com sucesso em " + arquivoNome);
+
+        } catch (IOException e) {
+            System.err.println("Ocorreu um erro ao escrever no arquivo: " + e.getMessage());
+        } finally {
+            scanner.close(); // Fecha o scanner no bloco finally ou try-with-resources
+        }
+    }
+}
